@@ -1,0 +1,20 @@
+# 静态多页 HTML + SPA 回退示例
+server {
+  listen 80;
+  server_name originode.cn;
+  root /var/www/originode;
+  index index.html;
+
+  # 优先访问预渲染目录，例如 /product/index.html
+  location / {
+    try_files $uri $uri/ $uri/index.html /index.html;
+  }
+
+  location = /sitemap.xml {
+    try_files /sitemap.xml =404;
+  }
+
+  location = /robots.txt {
+    try_files /robots.txt =404;
+  }
+}
